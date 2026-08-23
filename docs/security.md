@@ -22,9 +22,9 @@ ByteAgroX treats agricultural trade as a high-integrity financial application.
 
 ## 3. Financial Threat Mitigations
 
-| Threat | Mitigation Strategy |
-| :--- | :--- |
-| **Double Disbursement** | Idempotency keys & database transactional state checks (`SETTLEMENT_PENDING` -> `SETTLED`). |
-| **Unapproved State Jump** | `isValidOrderTransition()` strictly enforces valid state flow. |
-| **Secret Key Leakage** | All Stellar private keys restricted to backend service (`packages/stellar`), excluded from git via `.gitignore`. |
-| **Replay Attacks** | Unique payment reference verification before escrow locking. |
+| Threat                    | Mitigation Strategy                                                                                              |
+| :------------------------ | :--------------------------------------------------------------------------------------------------------------- |
+| **Double Disbursement**   | Idempotency keys & database transactional state checks (`SETTLEMENT_PENDING` -> `SETTLED`).                      |
+| **Unapproved State Jump** | `isValidOrderTransition()` strictly enforces valid state flow.                                                   |
+| **Secret Key Leakage**    | All Stellar private keys restricted to backend service (`packages/stellar`), excluded from git via `.gitignore`. |
+| **Replay Attacks**        | Unique payment reference verification before escrow locking.                                                     |

@@ -1,4 +1,4 @@
-import { StellarClient } from './client';
+import { StellarClient } from "./client";
 
 export interface PaymentRequest {
   sourcePublicKey: string;
@@ -19,15 +19,17 @@ export class PaymentService {
   /**
    * Abstraction for building and preparing Stellar payments
    */
-  public async preparePayment(request: PaymentRequest): Promise<{ orderId: string; status: string }> {
+  public async preparePayment(
+    request: PaymentRequest,
+  ): Promise<{ orderId: string; status: string }> {
     // Basic verification abstraction
     if (request.amountNgn <= 0) {
-      throw new Error('Payment amount must be greater than zero');
+      throw new Error("Payment amount must be greater than zero");
     }
 
     return {
       orderId: request.orderId,
-      status: 'PREPARED',
+      status: "PREPARED",
     };
   }
 }

@@ -15,6 +15,7 @@ ByteAgroX is an end-to-end digital marketplace and settlement engine for agricul
 ## 2. The Hadejia Problem
 
 In Hadejia and surrounding agricultural trade hubs in Jigawa State:
+
 - **Trust Deficit**: Farmers and buyers often have to trust each other with large sums of money or produce without reliable guarantees.
 - **Payment Risk**: Farmers risk non-payment or delayed settlement after dispatching produce.
 - **Quality Risk**: Buyers risk receiving sub-standard produce after advancing cash payments.
@@ -25,6 +26,7 @@ In Hadejia and surrounding agricultural trade hubs in Jigawa State:
 ## 3. Product Vision
 
 ByteAgroX transforms agricultural commerce into a seamless, trusted experience:
+
 - Farmers list verified produce (e.g. Paddy Rice, Wheat, Sesame) with transparent pricing in Nigerian Naira (₦).
 - Buyers lock funds into secure escrow before produce is dispatched.
 - Produce is delivered and inspected in Hadejia.
@@ -100,10 +102,12 @@ ByteAgroX/
 ## 7. Local Development
 
 ### Prerequisites
+
 - Node.js >= 18.0.0
 - pnpm >= 9.0.0
 
 ### Setup Commands
+
 ```bash
 # Install dependencies across all packages
 pnpm install
@@ -133,17 +137,17 @@ cp .env.example .env
 
 ### Environment Variable Guide
 
-| Variable | Description | Safe to Commit? |
-| :--- | :--- | :--- |
-| `NODE_ENV` | Environment mode (`development` / `production`) | ✅ Yes |
-| `PORT` | API server port (`3001`) | ✅ Yes |
-| `WEB_PORT` | Web app port (`3000`) | ✅ Yes |
-| `STELLAR_NETWORK` | Stellar network (`TESTNET`) | ✅ Yes |
-| `STELLAR_HORIZON_URL` | Horizon server URL | ✅ Yes |
-| `STELLAR_ESCROW_PUBLIC_KEY` | Escrow public address | ✅ Yes |
-| `DATABASE_URL` | PostgreSQL connection string | ❌ NO (Contains credentials) |
-| `STELLAR_ESCROW_SECRET_KEY` | Stellar account secret key | ❌ NO (NEVER COMMIT SECRETS) |
-| `JWT_SECRET` | Authentication token secret key | ❌ NO |
+| Variable                    | Description                                     | Safe to Commit?              |
+| :-------------------------- | :---------------------------------------------- | :--------------------------- |
+| `NODE_ENV`                  | Environment mode (`development` / `production`) | ✅ Yes                       |
+| `PORT`                      | API server port (`3001`)                        | ✅ Yes                       |
+| `WEB_PORT`                  | Web app port (`3000`)                           | ✅ Yes                       |
+| `STELLAR_NETWORK`           | Stellar network (`TESTNET`)                     | ✅ Yes                       |
+| `STELLAR_HORIZON_URL`       | Horizon server URL                              | ✅ Yes                       |
+| `STELLAR_ESCROW_PUBLIC_KEY` | Escrow public address                           | ✅ Yes                       |
+| `DATABASE_URL`              | PostgreSQL connection string                    | ❌ NO (Contains credentials) |
+| `STELLAR_ESCROW_SECRET_KEY` | Stellar account secret key                      | ❌ NO (NEVER COMMIT SECRETS) |
+| `JWT_SECRET`                | Authentication token secret key                 | ❌ NO                        |
 
 ---
 
@@ -198,6 +202,7 @@ pnpm test
 ## 14. Roadmap
 
 See [`docs/roadmap.md`](file:///c:/Users/hp/Desktop/projects/ByteAgroX/docs/roadmap.md) for detailed milestone breakdown.
+
 - **Milestone 1**: Monorepo Foundation (Completed)
 - **Milestone 2**: User Onboarding & Auth
 - **Milestone 3**: Marketplace & Listings

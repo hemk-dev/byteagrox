@@ -1,6 +1,6 @@
-import { Keypair } from '@stellar/stellar-sdk';
-import { STELLAR_PUBLIC_KEY_REGEX } from '@byteagrox/validation';
-import { StellarClient } from './client';
+import { Keypair } from "@stellar/stellar-sdk";
+import { STELLAR_PUBLIC_KEY_REGEX } from "@byteagrox/validation";
+import { StellarClient } from "./client";
 
 export class WalletService {
   constructor(private client: StellarClient = new StellarClient()) {}
@@ -32,10 +32,12 @@ export class WalletService {
     }
 
     try {
-      const response = await fetch(`${this.client.getFriendbotUrl()}?addr=${encodeURIComponent(publicKey)}`);
+      const response = await fetch(
+        `${this.client.getFriendbotUrl()}?addr=${encodeURIComponent(publicKey)}`,
+      );
       return response.ok;
     } catch (error) {
-      console.error('Failed to fund account via Friendbot:', error);
+      console.error("Failed to fund account via Friendbot:", error);
       return false;
     }
   }

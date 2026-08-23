@@ -1,30 +1,49 @@
-import { z } from 'zod';
-import { UserRole, OrderStatus } from '@byteagrox/types';
+import { z } from "zod";
+import { UserRole, OrderStatus } from "@byteagrox/types";
 
 // Regex for Stellar public key format (56 chars starting with G)
 export const STELLAR_PUBLIC_KEY_REGEX = /^G[A-D2-7Z]{55}$/;
 
-export const stellarPublicKeySchema = z.string().regex(STELLAR_PUBLIC_KEY_REGEX, {
-  message: 'Invalid Stellar public key format. Must be a 56-character string starting with G.',
-});
+export const stellarPublicKeySchema = z
+  .string()
+  .regex(STELLAR_PUBLIC_KEY_REGEX, {
+    message:
+      "Invalid Stellar public key format. Must be a 56-character string starting with G.",
+  });
+
+export const passwordSchema = z
+  .string()
+  .min(8, "Password must be at least 8 characters")
+  .max(128, "Password must be at most 128 characters");
 
 export const createUserSchema = z.object({
-  email: z.string().email('Invalid email address'),
-  phone: z.string().min(10, 'Phone number must be at least 10 digits'),
-  fullName: z.string().min(2, 'Full name must be at least 2 characters'),
+  email: z.string().email("Invalid email address"),
+  phone: z.string().min(10, "Phone number must be at least 10 digits"),
+  fullName: z.string().min(2, "Full name must be at least 2 characters"),
   role: z.nativeEnum(UserRole),
+  password: passwordSchema,
 });
+
+export const loginSchema = z.object({
+  email: z.string().email("Invalid email address"),
+  password: z.string().min(1, "Password is required"),
+});
+
+export type CreateUserDto = z.infer<typeof createUserSchema>;
+export type LoginDto = z.infer<typeof loginSchema>;
 
 export const createListingSchema = z.object({
   productId: z.string().uuid(),
-  quantityAvailable: z.number().positive('Quantity must be greater than zero'),
-  pricePerUnitNgn: z.number().positive('Price per unit must be greater than zero'),
-  location: z.string().min(2, 'Location is required'),
+  quantityAvailable: z.number().positive("Quantity must be greater than zero"),
+  pricePerUnitNgn: z
+    .number()
+    .positive("Price per unit must be greater than zero"),
+  location: z.string().min(2, "Location is required"),
 });
 
 export const createOrderSchema = z.object({
-  listingId: z.string().uuid('Invalid listing ID'),
-  quantity: z.number().positive('Order quantity must be positive'),
+  listingId: z.string().uuid("Invalid listing ID"),
+  quantity: z.number().positive("Order quantity must be positive"),
 });
 
 export const updateOrderStatusSchema = z.object({
@@ -35,6 +54,8 @@ export const updateOrderStatusSchema = z.object({
 
 export const createDisputeSchema = z.object({
   orderId: z.string().uuid(),
-  reason: z.string().min(10, 'Dispute reason must be detailed (at least 10 characters)'),
+  reason: z
+    .string()
+    .min(10, "Dispute reason must be detailed (at least 10 characters)"),
   evidenceUrls: z.array(z.string().url()).optional(),
 });

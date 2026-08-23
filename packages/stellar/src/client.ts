@@ -1,4 +1,4 @@
-import { Horizon, Networks } from '@stellar/stellar-sdk';
+import { Horizon, Networks } from "@stellar/stellar-sdk";
 
 export interface StellarConfig {
   horizonUrl: string;
@@ -15,16 +15,14 @@ export class StellarClient {
     const horizonUrl =
       config?.horizonUrl ||
       process.env.STELLAR_HORIZON_URL ||
-      'https://horizon-testnet.stellar.org';
-    
-    this.networkPassphrase =
-      config?.networkPassphrase ||
-      Networks.TESTNET;
-      
+      "https://horizon-testnet.stellar.org";
+
+    this.networkPassphrase = config?.networkPassphrase || Networks.TESTNET;
+
     this.friendbotUrl =
       config?.friendbotUrl ||
       process.env.STELLAR_FRIENDBOT_URL ||
-      'https://friendbot.stellar.org';
+      "https://friendbot.stellar.org";
 
     this.server = new Horizon.Server(horizonUrl);
   }
@@ -44,17 +42,21 @@ export class StellarClient {
   /**
    * Health check to confirm Horizon testnet connectivity
    */
-  public async checkHealth(): Promise<{ status: string; horizonUrl: string; network: string }> {
+  public async checkHealth(): Promise<{
+    status: string;
+    horizonUrl: string;
+    network: string;
+  }> {
     try {
       const root = await this.server.root();
       return {
-        status: 'OK',
+        status: "OK",
         horizonUrl: this.server.serverURL.toString(),
         network: root.network_passphrase,
       };
     } catch (error) {
       return {
-        status: 'ERROR',
+        status: "ERROR",
         horizonUrl: this.server.serverURL.toString(),
         network: this.networkPassphrase,
       };

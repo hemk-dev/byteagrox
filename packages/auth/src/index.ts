@@ -1,4 +1,4 @@
-import { UserRole } from '@byteagrox/types';
+import { UserRole } from "@byteagrox/types";
 
 export interface AuthSession {
   userId: string;
@@ -6,6 +6,9 @@ export interface AuthSession {
   role: UserRole;
 }
 
-export function isAuthorizedRole(session: AuthSession, allowedRoles: UserRole[]): boolean {
+export function isAuthorizedRole(
+  session: AuthSession,
+  allowedRoles: UserRole[],
+): boolean {
   return allowedRoles.includes(session.role);
 }

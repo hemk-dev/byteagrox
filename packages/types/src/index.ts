@@ -3,61 +3,61 @@
  */
 
 export enum UserRole {
-  FARMER = 'FARMER',
-  BUYER = 'BUYER',
-  ADMIN = 'ADMIN',
-  AGENT = 'AGENT',
+  FARMER = "FARMER",
+  BUYER = "BUYER",
+  ADMIN = "ADMIN",
+  AGENT = "AGENT",
 }
 
 /**
  * Strict, auditable Order Financial State Machine
  */
 export enum OrderStatus {
-  ORDER_CREATED = 'ORDER_CREATED',
-  PAYMENT_PENDING = 'PAYMENT_PENDING',
-  PAYMENT_SECURED = 'PAYMENT_SECURED',
-  FARMER_ACCEPTED = 'FARMER_ACCEPTED',
-  DELIVERY_IN_PROGRESS = 'DELIVERY_IN_PROGRESS',
-  DELIVERY_CONFIRMED = 'DELIVERY_CONFIRMED',
-  SETTLEMENT_PENDING = 'SETTLEMENT_PENDING',
-  SETTLED = 'SETTLED',
+  ORDER_CREATED = "ORDER_CREATED",
+  PAYMENT_PENDING = "PAYMENT_PENDING",
+  PAYMENT_SECURED = "PAYMENT_SECURED",
+  FARMER_ACCEPTED = "FARMER_ACCEPTED",
+  DELIVERY_IN_PROGRESS = "DELIVERY_IN_PROGRESS",
+  DELIVERY_CONFIRMED = "DELIVERY_CONFIRMED",
+  SETTLEMENT_PENDING = "SETTLEMENT_PENDING",
+  SETTLED = "SETTLED",
   // Failure / Dispute states
-  PAYMENT_FAILED = 'PAYMENT_FAILED',
-  DISPUTED = 'DISPUTED',
-  CANCELLED = 'CANCELLED',
-  REFUNDED = 'REFUNDED',
+  PAYMENT_FAILED = "PAYMENT_FAILED",
+  DISPUTED = "DISPUTED",
+  CANCELLED = "CANCELLED",
+  REFUNDED = "REFUNDED",
 }
 
 export enum EscrowStatus {
-  PENDING = 'PENDING',
-  HELD = 'HELD',
-  RELEASED = 'RELEASED',
-  REFUNDED = 'REFUNDED',
-  DISPUTED = 'DISPUTED',
+  PENDING = "PENDING",
+  HELD = "HELD",
+  RELEASED = "RELEASED",
+  REFUNDED = "REFUNDED",
+  DISPUTED = "DISPUTED",
 }
 
 export enum PaymentStatus {
-  PENDING = 'PENDING',
-  COMPLETED = 'COMPLETED',
-  FAILED = 'FAILED',
-  REFUNDED = 'REFUNDED',
+  PENDING = "PENDING",
+  COMPLETED = "COMPLETED",
+  FAILED = "FAILED",
+  REFUNDED = "REFUNDED",
 }
 
 export enum DeliveryStatus {
-  PENDING = 'PENDING',
-  IN_TRANSIT = 'IN_TRANSIT',
-  DELIVERED = 'DELIVERED',
-  VERIFIED = 'VERIFIED',
-  REJECTED = 'REJECTED',
+  PENDING = "PENDING",
+  IN_TRANSIT = "IN_TRANSIT",
+  DELIVERED = "DELIVERED",
+  VERIFIED = "VERIFIED",
+  REJECTED = "REJECTED",
 }
 
 export enum DisputeStatus {
-  NONE = 'NONE',
-  OPENED = 'OPENED',
-  UNDER_REVIEW = 'UNDER_REVIEW',
-  RESOLVED_BUYER_REFUND = 'RESOLVED_BUYER_REFUND',
-  RESOLVED_FARMER_RELEASE = 'RESOLVED_FARMER_RELEASE',
-  DISMISSED = 'DISMISSED',
+  NONE = "NONE",
+  OPENED = "OPENED",
+  UNDER_REVIEW = "UNDER_REVIEW",
+  RESOLVED_BUYER_REFUND = "RESOLVED_BUYER_REFUND",
+  RESOLVED_FARMER_RELEASE = "RESOLVED_FARMER_RELEASE",
+  DISMISSED = "DISMISSED",
 }
 
 export interface User {
@@ -199,20 +199,53 @@ export interface AuditLog {
  * Valid order state transitions graph
  */
 export const VALID_ORDER_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
-  [OrderStatus.ORDER_CREATED]: [OrderStatus.PAYMENT_PENDING, OrderStatus.CANCELLED],
-  [OrderStatus.PAYMENT_PENDING]: [OrderStatus.PAYMENT_SECURED, OrderStatus.PAYMENT_FAILED, OrderStatus.CANCELLED],
-  [OrderStatus.PAYMENT_SECURED]: [OrderStatus.FARMER_ACCEPTED, OrderStatus.DISPUTED, OrderStatus.CANCELLED, OrderStatus.REFUNDED],
-  [OrderStatus.FARMER_ACCEPTED]: [OrderStatus.DELIVERY_IN_PROGRESS, OrderStatus.DISPUTED, OrderStatus.CANCELLED, OrderStatus.REFUNDED],
-  [OrderStatus.DELIVERY_IN_PROGRESS]: [OrderStatus.DELIVERY_CONFIRMED, OrderStatus.DISPUTED],
-  [OrderStatus.DELIVERY_CONFIRMED]: [OrderStatus.SETTLEMENT_PENDING, OrderStatus.DISPUTED],
+  [OrderStatus.ORDER_CREATED]: [
+    OrderStatus.PAYMENT_PENDING,
+    OrderStatus.CANCELLED,
+  ],
+  [OrderStatus.PAYMENT_PENDING]: [
+    OrderStatus.PAYMENT_SECURED,
+    OrderStatus.PAYMENT_FAILED,
+    OrderStatus.CANCELLED,
+  ],
+  [OrderStatus.PAYMENT_SECURED]: [
+    OrderStatus.FARMER_ACCEPTED,
+    OrderStatus.DISPUTED,
+    OrderStatus.CANCELLED,
+    OrderStatus.REFUNDED,
+  ],
+  [OrderStatus.FARMER_ACCEPTED]: [
+    OrderStatus.DELIVERY_IN_PROGRESS,
+    OrderStatus.DISPUTED,
+    OrderStatus.CANCELLED,
+    OrderStatus.REFUNDED,
+  ],
+  [OrderStatus.DELIVERY_IN_PROGRESS]: [
+    OrderStatus.DELIVERY_CONFIRMED,
+    OrderStatus.DISPUTED,
+  ],
+  [OrderStatus.DELIVERY_CONFIRMED]: [
+    OrderStatus.SETTLEMENT_PENDING,
+    OrderStatus.DISPUTED,
+  ],
   [OrderStatus.SETTLEMENT_PENDING]: [OrderStatus.SETTLED, OrderStatus.DISPUTED],
   [OrderStatus.SETTLED]: [],
-  [OrderStatus.PAYMENT_FAILED]: [OrderStatus.PAYMENT_PENDING, OrderStatus.CANCELLED],
-  [OrderStatus.DISPUTED]: [OrderStatus.REFUNDED, OrderStatus.SETTLEMENT_PENDING, OrderStatus.SETTLED],
+  [OrderStatus.PAYMENT_FAILED]: [
+    OrderStatus.PAYMENT_PENDING,
+    OrderStatus.CANCELLED,
+  ],
+  [OrderStatus.DISPUTED]: [
+    OrderStatus.REFUNDED,
+    OrderStatus.SETTLEMENT_PENDING,
+    OrderStatus.SETTLED,
+  ],
   [OrderStatus.CANCELLED]: [],
   [OrderStatus.REFUNDED]: [],
 };
 
-export function isValidOrderTransition(current: OrderStatus, next: OrderStatus): boolean {
+export function isValidOrderTransition(
+  current: OrderStatus,
+  next: OrderStatus,
+): boolean {
   return VALID_ORDER_TRANSITIONS[current]?.includes(next) ?? false;
 }

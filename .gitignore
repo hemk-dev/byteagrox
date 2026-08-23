@@ -25,6 +25,7 @@ build/
 # OS and Editor files
 .DS_Store
 Thumbs.db
+.cursor/
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json

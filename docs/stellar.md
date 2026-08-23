@@ -31,6 +31,7 @@ All Stellar operations are contained strictly within `@byteagrox/stellar`:
 ## 3. Stellar Testnet Configuration
 
 Environment variables:
+
 ```bash
 STELLAR_NETWORK=TESTNET
 STELLAR_HORIZON_URL=https://horizon-testnet.stellar.org

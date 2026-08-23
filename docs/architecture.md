@@ -26,11 +26,13 @@ ByteAgroX is structured as a modern pnpm monorepo using Turborepo for build orch
 ## 2. Component Responsibilities
 
 ### `apps/web` (Next.js 14 App Router)
+
 - **Role**: Client interface for Farmers, Buyers, Field Agents, and System Administrators.
 - **Key Responsibilities**: UI render, form state, API query execution, responsive desktop/mobile workflows.
 - **Constraints**: No direct access to database credentials or Stellar secret keys.
 
 ### `apps/api` (NestJS REST Server)
+
 - **Role**: Core application service layer, authentication boundary, and domain event handler.
 - **Key Responsibilities**:
   - Input validation via Zod schemas (`@byteagrox/validation`).
@@ -40,11 +42,13 @@ ByteAgroX is structured as a modern pnpm monorepo using Turborepo for build orch
   - Exposing REST API endpoints (e.g., `GET /health`, `/orders`, `/listings`).
 
 ### `packages/database`
+
 - **Role**: Data access layer backed by PostgreSQL & Drizzle ORM.
 - **Entities**: Users, Farmer profiles, Buyer profiles, Categories, Products, Listings, Orders, Escrows, Payments, Deliveries, Disputes, Reputation, Notifications, Audit Logs.
 - **Security**: Relational integrity, transactional locks during state changes, timestamp auditing.
 
 ### `packages/stellar`
+
 - **Role**: Stellar Blockchain abstraction layer for Testnet development.
 - **Key Responsibilities**:
   - `StellarClient`: Connection management to Stellar Horizon endpoints.
@@ -55,13 +59,17 @@ ByteAgroX is structured as a modern pnpm monorepo using Turborepo for build orch
 - **Isolation**: All Stellar SDK logic remains isolated in this package.
 
 ### `packages/types`
+
 - Shared TypeScript interfaces, financial state machine enums, and request/response contracts.
 
 ### `packages/validation`
+
 - Shared Zod validation schemas enforcing strict input criteria across API and Web layers.
 
 ### `packages/config`
+
 - Shared TypeScript (`tsconfig.base.json`) and linter settings.
 
 ### `packages/auth` & `packages/ui`
+
 - Auth role verification helpers and shared design tokens.

@@ -1,4 +1,4 @@
-import { StellarClient } from './client';
+import { StellarClient } from "./client";
 
 export interface LockEscrowRequest {
   orderId: string;
@@ -10,7 +10,7 @@ export interface LockEscrowRequest {
 export interface EscrowDetails {
   escrowId: string;
   orderId: string;
-  status: 'LOCKED' | 'RELEASED' | 'REFUNDED';
+  status: "LOCKED" | "RELEASED" | "REFUNDED";
   stellarEscrowPublicKey: string;
 }
 
@@ -20,11 +20,13 @@ export class EscrowService {
   /**
    * Abstraction to initialize a multi-sig / time-locked Stellar escrow account
    */
-  public async initializeEscrow(request: LockEscrowRequest): Promise<EscrowDetails> {
+  public async initializeEscrow(
+    request: LockEscrowRequest,
+  ): Promise<EscrowDetails> {
     return {
       escrowId: `escrow_${request.orderId}`,
       orderId: request.orderId,
-      status: 'LOCKED',
+      status: "LOCKED",
       stellarEscrowPublicKey: request.buyerPublicKey,
     };
   }
@@ -32,7 +34,10 @@ export class EscrowService {
   /**
    * Release escrowed settlement funds to farmer
    */
-  public async releaseEscrow(escrowId: string, orderId: string): Promise<{ success: boolean; txHash: string }> {
+  public async releaseEscrow(
+    escrowId: string,
+    orderId: string,
+  ): Promise<{ success: boolean; txHash: string }> {
     return {
       success: true,
       txHash: `mock_tx_release_${orderId}`,
@@ -42,7 +47,10 @@ export class EscrowService {
   /**
    * Refund escrowed settlement funds back to buyer upon dispute resolution
    */
-  public async refundEscrow(escrowId: string, orderId: string): Promise<{ success: boolean; txHash: string }> {
+  public async refundEscrow(
+    escrowId: string,
+    orderId: string,
+  ): Promise<{ success: boolean; txHash: string }> {
     return {
       success: true,
       txHash: `mock_tx_refund_${orderId}`,
